@@ -1,0 +1,113 @@
+﻿@model FileClass
+@{
+    Layout = null;
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f9f9f9;
+    }
+
+    form {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+        form input[type="file"] {
+            margin-right: 10px;
+        }
+
+        form button {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+            form button:hover {
+                background-color: #0056b3;
+            }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+        table th, table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: #007bff;
+            color: #ffffff;
+        }
+
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        table a {
+            color: #007bff;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+            table a:hover {
+                text-decoration: underline;
+            }
+
+    embed {
+        margin-top: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<form asp-controller="Files1" asp-action="Index" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" />
+    <button type="submit">Upload</button>
+</form>
+
+@if (Model != null)
+{
+    <table>
+        <thead>
+            <tr>
+                <th>PDF Name</th>
+                <th>Display Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (FileClass file in Model.files)
+            {
+                <tr>
+                    <td>@file.FileId</td>
+                    <td>@file.FileName</td>
+                    <td>
+                        <a href="../Files1/Index?fileName=@file.FileName">Current Page</a>
+                        <a href="../Files1/PDFViewerNewTab?fileName=@file.FileName" target="_blank">New Tab</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<embed id="embPDF" src="/files/@Model.FileName" style="width:100%; height:1200px;" />
